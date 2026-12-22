@@ -64,6 +64,56 @@ const temp = {
 
 console.log(temp.fahrenheit); // 25 * 9 /5 + 32  = 77;
 temp.fahrenheit = 212;
-console.log(temp.celsius, temp.fahrenheit); // 25 , 212;
-console.log(Object.keys(temp)); // ["celsius","farenheit"];
+console.log(temp.celsius, temp.fahrenheit); // 100 -because every time we call
+//  farenheit function celsius changes, 212;
+console.log(Object.keys(temp)); // ["celsius","farenheit"];- because farenheit 
+// was declared with getter setter:
+
+
+
+
+//Task 6   What will be printed? Explain why.
+const obj3 = { a: undefined, b: 2 };
+ 
+console.log(obj3.a === obj3.c); //true obj.c === undefined => true
+console.log("a" in obj3, "c" in obj3); //true, false
+ 
+delete obj3.b;
+console.log(obj3, delete obj3.zzz, Object.keys(obj3).length); // a:undefined -becasue b is deleted
+// true - because the value delet function return is boolean and if hasn't happened anythyng
+// not letting delete function to delete value than it will return true
+// 1 - there is one key in obj3
+
+
+//Task 7   What will be printed? Explain why.
+const secret = Symbol("secret");
+const obj4 = { visible: 1, [secret]: 42 };
+ 
+console.log(Object.keys(obj4), JSON.stringify(obj4)); // ["visible"] , {visible: 1} -symbol is not showed in JSON  
+console.log(obj4[secret]); //42
+console.log(Reflect.ownKeys(obj4)); // will show all keys with their values  
+//Reflect shows all type of keys symbol and string
+
+
+//Task 8   What will be printed? Explain why.
+let calls = 0;
+const obj5 = {
+  get now() {
+    calls++;
+    return "value";
+  },
+};
+ 
+obj5.now = "changed";  //now() function doesn't have setter
+console.log(obj5.now); //"value" 
+ 
+const copy = { ...obj5 }; // 
+console.log(calls); //2 every time now is called calls is incremented by one;
+console.log(Object.getOwnPropertyDescriptor(copy, "now")); //// {
+//   value: 'value',
+//   writable: true,
+//   enumerable: true,
+//   configurable: true
+// }
+//spread - operator takes getter returned value not the getter itself 
 
