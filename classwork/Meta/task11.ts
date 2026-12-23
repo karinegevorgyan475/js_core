@@ -1,10 +1,9 @@
-function getByPath(obj: object, path: string) {
-    if (obj === null || undefined) {
+function getByPath(obj: any, path: string) {
+    if (obj === null || obj === undefined) {
         return undefined;
     }
 
-    const key = path.split(".");
-    const keys: [] = [];
+    const keys: string[] = path.split(".");
     for (const key of keys) {
         if (obj === null || obj === undefined) {
             return undefined

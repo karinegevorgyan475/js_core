@@ -1,4 +1,4 @@
-function redaOnlyView(obj){
+function readOnlyView(obj){
     const view = {};
 
     for (const key of Object.keys(obj)){

@@ -1,13 +1,15 @@
 function pick(obj, key) {
-  const keys = [];
+  const keys = key;
   return Object.fromEntries(
-    keys.filter((key) => key in obj).map((key) => [key, obj[key]]),
+    Object.entries(obj).filter(([key]) => keys.includes(key)),
   );
 }
 
 function omit(obj, key) {
-  const keys = [];
-  return Object.entries(obj).filter(([key]) => !keys.includes(key));
+  const keys = key;
+  return Object.fromEntries(
+    Object.entries(obj).filter(([key]) => !keys.includes(key)),
+  );
 }
 
 const user = { name: "Ani", age: 20, password: "1234", city: "Yerevan" };
