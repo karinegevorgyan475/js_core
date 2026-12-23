@@ -1,18 +1,17 @@
-function readOnlyView(obj) {
+function redaOnlyView(obj){
     const view = {};
 
-    for (const key of Object.keys(obj)) {
-        Object.defineProperty(view, key, {
-            get() {
+    for (const key of Object.keys(obj)){
+        Object.defineProperty(view,key,{
+            get(){
                 return obj[key];
             },
-            enumerable: true,
-            configurable: true
-        });
+            enumerable:true
+        })
     }
-
     return view;
 }
+
 
 const settings = { theme: "dark", lang: "hy" };
 const view = readOnlyView(settings);
